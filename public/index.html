@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Sorry For You</title>
+<meta name="claude:search" content="A three-page animated apology to a best friend. Choose yes or no to forgiveness, read a list of promises, then open a gift with a final message. Pink and purple, with floating hearts, confetti and optional music.">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#4a0a5c;--rose:#ff2d87;--violet:#8a3ffc;--script:'Dancing Script',cursive}
+body{min-height:100vh;min-height:100dvh;overflow-x:hidden;font-family:Poppins,system-ui,sans-serif;color:var(--ink);text-align:center;
+ background:linear-gradient(-45deg,#ff5fa2,#ffa1c9,#c58bff,#7f6bff,#ff8f70);background-size:400% 400%;animation:sky 14s ease infinite}
+@keyframes sky{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{position:relative;z-index:2;min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:64px 16px 32px}
+.page{display:none;width:min(520px,100%);background:rgba(255,255,255,.82);backdrop-filter:blur(14px);border:2px solid #fff;border-radius:32px;padding:30px 22px;box-shadow:0 20px 60px rgba(110,20,140,.35)}
+.page.on{display:block;animation:zoom .7s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes zoom{from{opacity:0;transform:scale(.82) translateY(24px)}to{opacity:1;transform:none}}
+.big{font-size:76px;line-height:1.1;display:inline-block;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-12px) rotate(5deg)}}
+h1,h2{font-family:var(--script);line-height:1.2;margin:8px 0 12px;font-size:clamp(34px,9vw,48px);
+ background:linear-gradient(90deg,#e6006f,#8a3ffc,#ff6a3d,#e6006f);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
+h1 i,h2 i{font-style:normal;color:#000}
+@keyframes shine{to{background-position:200% center}}
+p{margin:9px 0;font-size:15px;line-height:1.65}
+.ask{font-family:var(--script);font-size:30px;font-weight:700;color:#c2006a;margin-top:18px}
+.row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+button.b,a.b{font:600 16px Poppins,system-ui,sans-serif;border:0;border-radius:50px;padding:14px 28px;cursor:pointer;color:#fff;text-decoration:none;display:inline-block;
+ background:linear-gradient(135deg,#f0137a,#8a3ffc);box-shadow:0 0 22px rgba(255,45,135,.6);transition:transform .25s,box-shadow .25s}
+.b:hover{transform:translateY(-3px) scale(1.05);box-shadow:0 0 34px rgba(255,45,135,.9)}
+button.b.no{background:#fff;color:#7a2a9c;border:2px solid #c58bff;box-shadow:none}
+/* NO button runs away: it is moved to <body> and positioned on the screen */
+button.b.no.run{position:fixed;z-index:12;margin:0;touch-action:none;transition:left .22s ease,top .22s ease,transform .25s}
+.yes{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 40px 8px rgba(255,45,135,.65)}}
+#noMsg,#hug{min-height:26px;font-weight:600;color:#7a1fa0}
+ul{list-style:none;margin:14px 0}
+li{background:linear-gradient(90deg,#ffe0ef,#eee0ff);border-radius:16px;padding:11px 14px;margin:8px 0;font-size:14px;text-align:left;display:flex;gap:10px}
+.page.on li{animation:slide .6s both;animation-delay:calc(var(--i)*.18s)}
+@keyframes slide{from{opacity:0;transform:translateX(-30px)}}
+.note{margin:16px 0;padding:14px;border:2px dashed #f0137a;border-radius:18px;background:#fff5fa;font-style:italic}
+#cry{position:fixed;inset:0;z-index:20;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px;background:rgba(60,10,90,.93);color:#fff}
+#cry.on{display:flex}
+#music{position:fixed;top:14px;right:14px;z-index:15;border:0;border-radius:50px;padding:9px 16px;font:600 13px Poppins,system-ui,sans-serif;background:#fff;color:var(--ink);cursor:pointer}
+#music[hidden]{display:none}
+.fx{position:fixed;pointer-events:none;z-index:1;left:0;top:0}
+.top{z-index:10}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.small{font-size:12px;opacity:.85}
+#status{font-weight:600;color:#7a1fa0}
+#thanks{position:fixed;inset:0;z-index:8;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px;overflow:auto;background:linear-gradient(-45deg,#ffd1e6,#e7d4ff,#ffe3c2,#ffc2dd);background-size:400% 400%;animation:sky 6s ease infinite}
+#thanks.on{display:flex}
+#thanks h2{font-size:clamp(46px,13vw,80px);animation:shine 3s linear infinite,bob 1.6s ease-in-out infinite}
+.words{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:420px;margin:16px 0 24px}
+.words span{background:#fff;border-radius:50px;padding:8px 16px;font-weight:600;box-shadow:0 6px 18px rgba(138,63,252,.3);animation:hop 1.2s ease-in-out infinite;animation-delay:calc(var(--i)*.18s)}
+@keyframes hop{50%{transform:translateY(-10px) scale(1.08)}}
+</style>
+
+<canvas id="bg" aria-hidden="true"></canvas>
+<!-- Hidden until she clicks YES, so music only ever plays on the YES path -->
+<button id="music" aria-pressed="false" hidden>🎵 Music off</button>
+
+<main>
+<section class="page on" id="p1">
+  <div class="big">👧🏻</div>
+  <h1>Heyyy Bestie! <i>🥺💗</i></h1>
+  <p>I have something special to ask you...</p>
+  <p>I know I hurt you, and I'm genuinely sorry.</p>
+  <p>I never wanted to make you feel bad.</p>
+  <p>So, can you please forgive me? 🥹</p>
+  <p class="ask">💗 Will You Forgive Me? 💗</p>
+  <div class="row">
+    <button class="b yes" id="yes">YES 💖</button>
+    <button class="b no" id="no">NO 🥺</button>
+  </div>
+  <p id="noMsg" aria-live="polite"></p>
+  <p>Please don't be angry with me! 🥺 I really miss your smile! 🌸</p>
+</section>
+
+<section class="page" id="p2">
+  <div class="big">🦋</div>
+  <h2>YAYYYYY!!! <i>🥹💖</i></h2>
+  <p>Thank you for giving me another chance!</p>
+  <p>I have a few things to tell you...</p>
+  <p class="ask">🌷 My Little Promises 🌷</p>
+  <ul>
+    <li style="--i:1">💗 <span>Next time, I will never hurt you intentionally.</span></li>
+    <li style="--i:2">🥺 <span>I will think before I speak.</span></li>
+    <li style="--i:3">🫶 <span>I will respect your feelings.</span></li>
+    <li style="--i:4">🌸 <span>I will try my best to understand you.</span></li>
+    <li style="--i:5">💕 <span>Your happiness matters to me.</span></li>
+  </ul>
+  <p>And most importantly...</p>
+  <p><b>I don't want to lose a beautiful friendship like ours!</b></p>
+  <p class="ask">YOU ARE SPECIAL! 🦋💖</p>
+  <p>One more thing...</p>
+  <p>If there is anything you want, anything that makes you happy, or anything I can do to make things better...</p>
+  <p>Just tell me!</p>
+  <p>I will genuinely try my best. 🥹</p>
+  <div class="row"><button class="b yes" id="surprise">CLICK HERE FOR A SURPRISE 🎁</button></div>
+</section>
+
+<section class="page" id="p3">
+  <div class="big">🎁</div>
+  <h2><i>🎀</i> One Last Thing! <i>🎀</i></h2>
+  <p><b>Hey Bestie! 💗</b></p>
+  <p>I don't expect you to forget everything immediately.</p>
+  <p>I just want you to know that I'm truly sorry.</p>
+  <p>Your feelings matter. Your happiness matters. And our friendship matters to me.</p>
+  <p>I cannot change what happened, but I can definitely try to become better.</p>
+  <p class="note">"I may not be the perfect friend, but I never want my words to become the reason behind your tears. I'm truly sorry. Take your time. I'll respect your feelings."</p>
+  <p>So, can we talk whenever you're comfortable?</p>
+  <p>🥹💕</p>
+  <div class="row">
+    <a class="b" id="talk" target="_blank" rel="noopener" href="https://wa.me/">OKAY, LET'S TALK 💌</a>
+    <button class="b yes" id="send">SEND ME A WISH 💗</button>
+  </div>
+  <p id="hug" aria-live="polite"></p>
+  <p class="small">The wish button emails me this: <br><i id="wishText"></i></p>
+  <p id="status" aria-live="polite"></p>
+  <div class="row"><button class="b no" id="back">⬅ Back</button></div>
+</section>
+</main>
+
+<div id="thanks" role="dialog" aria-label="Thank you">
+  <div class="big">🥹💖</div>
+  <h2>Thank You So Much!</h2>
+  <p id="sentLine">Your wish is on its way to me 💌</p>
+  <div class="words"><span style="--i:0">Thank you 🌸</span><span style="--i:1">Thank you 🦋</span><span style="--i:2">Thank you 💗</span><span style="--i:3">Thank you 🫂</span></div>
+  <button class="b" id="close">Close 🎀</button>
+</div>
+
+<div id="cry" role="alert"><div class="big">😢</div><p style="font-size:22px">🥺 "I understand... I'm really sorry."</p></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pick = a => a[Math.floor(Math.random()*a.length)];
+
+function fly(chars, x, y, dx, dy, ms, top) {
+  if (calm) return;
+  const e = document.createElement('div');
+  e.className = 'fx' + (top ? ' top' : '');
+  if (chars) { e.textContent = pick(chars); e.style.fontSize = 16 + Math.random()*22 + 'px'; }
+  else { e.style.cssText = 'width:9px;height:15px;border-radius:2px;background:' + pick(['#ff2d87','#ffd23f','#3ddcff','#8a3ffc','#4ade80','#fff']); }
+  document.body.appendChild(e);
+  e.animate([
+    {transform:`translate(${x}px,${y}px) rotate(0)`,opacity:1},
+    {transform:`translate(${x+dx}px,${y+dy}px) rotate(${Math.random()*720-360}deg)`,opacity:0}
+  ], {duration:ms, easing:'cubic-bezier(.2,.6,.4,1)'}).onfinish = () => e.remove();
+}
+const themes = {p1:['💗','🌸','💖','🌷','✨','🦋','💕'], p2:['💗','🦋','⭐','🌸','✨','🌺','🌈'], p3:['🎈','💖','🎀','🫂','🦋','🌸','🎁']};
+let current = 'p1';
+const cv = $('bg'), c = cv.getContext('2d'), sprites = {};
+let W, H, items = [], orbs = [];
+function sprite(ch) {
+  if (!sprites[ch]) {
+    const s = document.createElement('canvas'); s.width = s.height = 96;
+    const x = s.getContext('2d'); x.font = '70px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(ch, 48, 52);
+    sprites[ch] = s;
+  }
+  return sprites[ch];
+}
+const rnd = (a,b) => a + Math.random()*(b-a);
+function make(anywhere) {
+  const ch = pick(themes[current]);
+  return {ch, x:rnd(0,W), y: anywhere ? rnd(0,H) : H+60, size:rnd(20,54), v:rnd(20,70), sway:rnd(12,60), f:rnd(.4,1.6), ph:rnd(0,6.3)};
+}
+function size() {
+  const d = Math.min(devicePixelRatio || 1, 2);
+  W = innerWidth; H = innerHeight; cv.width = W*d; cv.height = H*d; c.setTransform(d,0,0,d,0,0);
+  items = Array.from({length: W < 600 ? 28 : 55}, () => make(true));
+  orbs = ['255,45,135','138,63,252','255,190,60','60,220,255','255,120,200'].map(col => ({col, r:rnd(90,210), ph:rnd(0,6.3), f:rnd(.08,.2)}));
+}
+let last = 0;
+function draw(ms) {
+  const t = ms/1000, dt = Math.min(.05, t-last); last = t;
+  c.clearRect(0,0,W,H);
+  orbs.forEach((o,i) => {
+    const x = W/2 + Math.sin(t*o.f*3+o.ph)*W*.45, y = H/2 + Math.cos(t*o.f*2+i)*H*.45;
+    const g = c.createRadialGradient(x,y,0,x,y,o.r);
+    g.addColorStop(0,`rgba(${o.col},.55)`); g.addColorStop(1,`rgba(${o.col},0)`);
+    c.fillStyle = g; c.fillRect(x-o.r,y-o.r,o.r*2,o.r*2);
+  });
+  for (let i=0;i<40;i++) {
+    c.globalAlpha = .25 + .75*Math.abs(Math.sin(t*1.5+i));
+    c.fillStyle = '#fff'; c.beginPath(); c.arc((i*137.5)%W, (i*91.7)%H, 1+(i%3), 0, 6.3); c.fill();
+  }
+  c.globalAlpha = 1;
+  items.forEach((p,i) => {
+    p.y -= p.v*dt;
+    if (p.y < -60) items[i] = p = make(false);
+    const x = p.x + Math.sin(t*p.f+p.ph)*p.sway, k = 1 + Math.sin(t*3+p.ph)*.12;
+    c.save(); c.translate(x,p.y); c.rotate(Math.sin(t*p.f*2+p.ph)*.4);
+    c.scale(p.ch === '🦋' ? k*(.65+.35*Math.abs(Math.sin(t*9+p.ph))) : k, k);
+    c.drawImage(sprite(p.ch), -p.size/2, -p.size/2, p.size, p.size);
+    c.restore();
+  });
+  if (!calm) requestAnimationFrame(draw);
+}
+addEventListener('resize', () => { size(); if (calm) draw(0); });
+size(); requestAnimationFrame(draw);
+addEventListener('pointerdown', e => { for (let i=0;i<7;i++) fly(['💗','✨','🌸','💖'], e.clientX, e.clientY, rnd(-70,70), rnd(-110,30), 900, true); });
+
+function burst(n, chars) {
+  for (let i=0;i<n;i++) {
+    const a = Math.random()*Math.PI*2, d = 120 + Math.random()*320;
+    fly(Math.random()<.5 ? chars : null, innerWidth/2, innerHeight/2, Math.cos(a)*d, Math.sin(a)*d+100, 1200+Math.random()*900, true);
+  }
+}
+function go(id) {
+  current = id;
+  items.forEach(p => p.ch = pick(themes[id]));
+  document.querySelectorAll('.page').forEach(p => p.classList.toggle('on', p.id === id));
+  // the runaway NO button only belongs to page 1
+  $('no').style.display = id === 'p1' ? '' : 'none';
+  scrollTo(0,0);
+}
+
+// ---------- Music: only starts after she clicks YES ----------
+const song = new Audio('/music/The%20Love%20Bug%20Has%20Bitten%20-%20Remo%20Bgm.mp3');
+song.loop = true;
+song.preload = 'auto';
+let musicError = '';
+function musicLabel() {
+  $('music').textContent = musicError || (song.paused ? '🎵 Music off' : '🎵 Music on');
+  $('music').setAttribute('aria-pressed', String(!song.paused));
+}
+song.addEventListener('error', () => {
+  const codes = {1:'loading stopped', 2:'network error', 3:'cannot decode file', 4:'file not found or unsupported'};
+  const code = song.error ? song.error.code : 0;
+  console.error('Music error:', codes[code] || 'unknown', song.src);
+  musicError = '⚠️ Music: ' + (codes[code] || 'error');
+  musicLabel();
+});
+function playSong() {
+  musicError = '';
+  return song.play().then(musicLabel).catch(err => {
+    console.error('Music play blocked:', err);
+    if (!song.error) { musicError = '🎵 Tap to play music'; }
+    musicLabel();
+  });
+}
+function startMusic() {
+  $('music').hidden = false;
+  playSong();
+}
+$('music').onclick = () => {
+  if (song.paused) playSong();
+  else { song.pause(); musicLabel(); }
+};
+song.addEventListener('play', musicLabel);
+song.addEventListener('pause', musicLabel);
+
+// ---------- NO button: very hard to click ----------
+let noCount = 0, dodges = 0, moved = false;
+const noLines = ["Aww, I understand 🥺", "I really hope you can forgive me someday! 💗", "Take your time, bestie! 🌸"];
+const dodgeLines = ["Hehe, too slow nga! 😜", "You can't catch it nga! 🏃‍♀️💨", "Are you sure nga? 🥺", "Just press YES nga! 💖"];
+const noBtn = $('no');
+
+function dodge(px, py) {
+  if (!moved) {
+    // move the button out of the card so it can run around the whole screen
+    const r = noBtn.getBoundingClientRect();
+    const ph = document.createElement('span');
+    ph.style.cssText = 'display:inline-block;width:' + r.width + 'px;height:' + r.height + 'px';
+    noBtn.parentNode.insertBefore(ph, noBtn);
+    document.body.appendChild(noBtn);
+    noBtn.classList.add('run');
+    noBtn.style.left = r.left + 'px';
+    noBtn.style.top = r.top + 'px';
+    moved = true;
+    void noBtn.offsetWidth;
+  }
+  const bw = noBtn.offsetWidth, bh = noBtn.offsetHeight;
+  const maxX = Math.max(8, innerWidth - bw - 8), maxY = Math.max(60, innerHeight - bh - 8);
+  if (px === undefined) { px = innerWidth/2; py = innerHeight/2; }
+  let best = null, bestD = -1;
+  for (let i = 0; i < 25; i++) {
+    const x = rnd(8, maxX), y = rnd(60, maxY);
+    const d = Math.hypot(x + bw/2 - px, y + bh/2 - py);
+    if (d > bestD) { bestD = d; best = {x, y}; }
+  }
+  noBtn.style.left = best.x + 'px';
+  noBtn.style.top = best.y + 'px';
+  dodges++;
+  if (dodges % 4 === 0) $('noMsg').textContent = pick(dodgeLines);
+}
+// runs away when the pointer (mouse, pen or finger) gets close
+addEventListener('pointermove', e => {
+  if (current !== 'p1' || noBtn.style.display === 'none') return;
+  const r = noBtn.getBoundingClientRect();
+  const d = Math.hypot(e.clientX - (r.left + r.width/2), e.clientY - (r.top + r.height/2));
+  if (d < Math.max(r.width, r.height) + 50) dodge(e.clientX, e.clientY);
+});
+// on touch screens it jumps away the moment a finger lands on it
+noBtn.addEventListener('pointerdown', e => { e.preventDefault(); dodge(e.clientX, e.clientY); });
+noBtn.addEventListener('touchstart', e => { e.preventDefault(); const t = e.touches[0]; dodge(t.clientX, t.clientY); }, {passive:false});
+
+// only reachable by keyboard or a very lucky click
+noBtn.onclick = () => {
+  $('noMsg').textContent = noLines[noCount % 3];
+  noCount++;
+  if (noCount % 3 === 0) {
+    $('cry').classList.add('on');
+    setTimeout(() => { $('cry').classList.remove('on'); $('noMsg').textContent = ''; }, 3000);
+  }
+};
+
+$('yes').onclick = () => {
+  startMusic(); // runs inside the click, so the browser allows autoplay
+  burst(110, ['🎉','🎊','💖','⭐','🧨']);
+  setTimeout(() => burst(60, ['🎆','✨','💗']), 450);
+  setTimeout(() => go('p2'), 900);
+};
+$('surprise').onclick = () => { burst(100, ['💖','💗','💕','✨']); setTimeout(() => go('p3'), 600); };
+$('back').onclick = () => go('p2');
+
+let wish = "Hi! 💗 I saw your little sorry. Sending you a wish: may we always stay happy, and let's talk soon. 🌸";
+$('wishText').textContent = wish;
+// The number and wish come from your .env file once the site is hosted
+fetch('/api/config').then(r => r.ok ? r.json() : null).then(cfg => {
+  if (!cfg) return;
+  live = true;
+  if (cfg.whatsapp) $('talk').href = 'https://wa.me/' + cfg.whatsapp + '?text=' + encodeURIComponent("Okay, let's talk 💌");
+  if (cfg.wish) $('wishText').textContent = wish = cfg.wish;
+}).catch(() => {});
+$('talk').onclick = () => { $('hug').textContent = 'YAY! Sending you the biggest virtual hug! 🫂💗'; burst(90, ['🫂','💗','💖','🎈']); };
+
+let party, live = false;
+$('send').onclick = async () => {
+  const btn = $('send'); btn.disabled = true; $('status').textContent = 'Sending your wish... 💌';
+  try {
+    if (live) {
+      const r = await fetch('/api/send', {method:'POST', headers:{'Content-Type':'application/json'}, body:'{}'});
+      const out = await r.json();
+      if (!r.ok || !out.ok) throw new Error();
+      $('status').textContent = 'Wish sent 💗';
+    } else {
+      $('sentLine').textContent = 'Preview only: no email was sent. It sends once the site is hosted.';
+      $('status').textContent = '';
+    }
+    $('thanks').classList.add('on');
+    const boom = () => burst(60, ['🎉','💖','🌸','🦋','🎆','💐']);
+    boom(); party = setInterval(boom, 1100);
+    setTimeout(() => clearInterval(party), 8000);
+  } catch {
+    $('status').textContent = 'The wish could not be sent. Please try again, or use the Let\'s Talk button 💗';
+    btn.disabled = false;
+  }
+};
+$('close').onclick = () => { clearInterval(party); $('thanks').classList.remove('on'); $('send').disabled = false; };
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "name": "little-sorry",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": { "start": "node --env-file=.env server.js" ,"dev": "node --env-file=.env --watch server.js"},
+  "dependencies": { "nodemailer": "^8.0.4" }
+}
