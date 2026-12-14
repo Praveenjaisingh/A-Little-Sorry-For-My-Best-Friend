@@ -6,7 +6,7 @@
 3. `npm start`, then open http://localhost:3000
 
 ## Put it online with Vercel
-1. Upload this folder to GitHub (`.env` is left out automatically) and import it in Vercel.
+1. Upload this folder to GitHub (`.env` is left out automatically) and import it in Vercel. Set the project Root Directory to this repository's root; Vercel serves the page from `public/` and the endpoints from `api/`.
 2. In Vercel: Project Settings > Environment Variables, add MAIL_USER, MAIL_PASS, MAIL_TO and WHATSAPP_NUMBER.
 3. Deploy (or redeploy), open the link and test both buttons before sending it to her.
 
