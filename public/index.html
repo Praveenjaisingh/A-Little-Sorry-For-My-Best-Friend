@@ -327,7 +327,7 @@ $('wishText').textContent = wish;
 fetch('/api/config').then(r => r.ok ? r.json() : null).then(cfg => {
   if (!cfg) return;
   live = true;
-  if (cfg.whatsapp) $('talk').href = 'https://wa.me/' + cfg.whatsapp + '?text=' + encodeURIComponent("Okay, let's talk 💌");
+  if (cfg.whatsapp) $('talk').href = 'https://wa.me/' + cfg.whatsapp + '?text=' + encodeURIComponent("Praveeneyyyy");
   if (cfg.wish) $('wishText').textContent = wish = cfg.wish;
 }).catch(() => {});
 $('talk').onclick = () => { $('hug').textContent = 'YAY! Sending you the biggest virtual hug! 🫂💗'; burst(90, ['🫂','💗','💖','🎈']); };
