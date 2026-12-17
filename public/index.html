@@ -59,6 +59,35 @@ li{background:linear-gradient(90deg,#ffe0ef,#eee0ff);border-radius:16px;padding:
 .words{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:420px;margin:16px 0 24px}
 .words span{background:#fff;border-radius:50px;padding:8px 16px;font-weight:600;box-shadow:0 6px 18px rgba(138,63,252,.3);animation:hop 1.2s ease-in-out infinite;animation-delay:calc(var(--i)*.18s)}
 @keyframes hop{50%{transform:translateY(-10px) scale(1.08)}}
+/* ---------- Emotional message page ---------- */
+#thanks .row{margin:0}
+/* 1 second visible, 1 second invisible */
+#more{animation:blink 2s linear infinite}
+@keyframes blink{0%,45%{opacity:1}50%,95%{opacity:0}100%{opacity:1}}
+#heart{position:fixed;inset:0;z-index:9;display:none;overflow-x:hidden;overflow-y:auto;color:#f7eefc;
+ background:linear-gradient(165deg,#241733,#46294f 45%,#7a4a6b 80%,#b97f86);
+ padding:max(28px,env(safe-area-inset-top)) 16px calc(92px + env(safe-area-inset-bottom))}
+#heart.on{display:flex;flex-direction:column;animation:fade 1.4s ease both}
+@keyframes fade{from{opacity:0}}
+.letter{position:relative;z-index:1;width:min(520px,100%);margin:auto;display:flex;flex-direction:column;align-items:center;gap:18px}
+.letter>*{animation:rise 1.2s ease both;animation-delay:calc(var(--i)*.7s)}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+.beat{font-size:60px;line-height:1}
+.beat span{display:inline-block;animation:beat 2.6s ease-in-out infinite}
+@keyframes beat{12%,36%{transform:scale(1.14)}24%,50%{transform:scale(1)}}
+.card{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:28px;padding:26px 22px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 18px 50px rgba(15,5,30,.35);overflow-wrap:break-word}
+.card p{font-size:clamp(16px,4.3vw,18px);line-height:1.85;margin:14px 0}
+.card p:first-child{font-family:var(--script);font-size:clamp(28px,7.5vw,36px);line-height:1.4;margin-top:0;color:#ffd3e2}
+#call{display:flex;align-items:center;justify-content:center;width:min(320px,100%);min-height:58px;border-radius:50px;text-decoration:none;font:600 18px Poppins,system-ui,sans-serif;color:#3a1d46;background:linear-gradient(135deg,#ffe1ea,#f3b6cd 55%,#d9bdf2);box-shadow:0 10px 30px rgba(255,170,200,.35)}
+#call[hidden]{display:none}
+#call:focus-visible,#heartBack:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#callNote{font-size:13px;opacity:.85;min-height:22px;margin:0}
+#heartBack{background:none;border:0;color:#f7eefc;opacity:.75;font:500 13px Poppins,system-ui,sans-serif;padding:12px;cursor:pointer;text-decoration:underline}
+.corner{position:fixed;z-index:2;left:max(16px,env(safe-area-inset-left));bottom:calc(14px + env(safe-area-inset-bottom));font-size:42px;pointer-events:none;animation:bob 3.6s ease-in-out infinite}
+/* small phones: sit below the content so it never covers the message */
+@media (max-height:700px){.corner{position:static;align-self:flex-start;flex:none}#heart{padding-bottom:16px}}
+.drop{position:fixed;top:-30px;pointer-events:none;opacity:0;font-size:15px;animation:drift 11s linear infinite}
+@keyframes drift{15%,75%{opacity:.45}to{transform:translateY(110vh)}}
 </style>
 
 <canvas id="bg" aria-hidden="true"></canvas>
@@ -132,8 +161,32 @@ li{background:linear-gradient(90deg,#ffe0ef,#eee0ff);border-radius:16px;padding:
   <h2>Thank You So Much!</h2>
   <p id="sentLine">Your wish is on its way to me 💌</p>
   <div class="words"><span style="--i:0">Thank you 🌸</span><span style="--i:1">Thank you 🦋</span><span style="--i:2">Thank you 💗</span><span style="--i:3">Thank you 🫂</span></div>
-  <button class="b" id="close">Close 🎀</button>
+  <div class="row">
+    <button class="b no" id="close">Close 🎀</button>
+    <button class="b" id="more">😞 One more thing…</button>
+  </div>
 </div>
+
+<!-- Emotional message page: silent, opens from the Thank You screen -->
+<section id="heart" aria-label="A message from my heart">
+  <span class="drop" style="left:8%" aria-hidden="true">🤍</span>
+  <span class="drop" style="left:27%;animation-delay:4s" aria-hidden="true">💧</span>
+  <span class="drop" style="left:52%;animation-delay:7.5s" aria-hidden="true">🤍</span>
+  <span class="drop" style="left:73%;animation-delay:2s" aria-hidden="true">💧</span>
+  <span class="drop" style="left:91%;animation-delay:6s" aria-hidden="true">🤍</span>
+  <div class="letter">
+    <div class="beat" style="--i:0" aria-hidden="true"><span>💔</span></div>
+    <div class="card" style="--i:1">
+      <p>Your words hurt me more than you might ever realize... 💔</p>
+      <p>If you want to know the reason behind my pain, please reach out to me within the next 3 days. I really want to share something with you, something I've been holding inside.</p>
+      <p>I hope you'll understand... 😔</p>
+    </div>
+    <a id="call" style="--i:2" hidden>📞 Contact Me</a>
+    <p id="callNote" style="--i:2" aria-live="polite"></p>
+    <button id="heartBack" style="--i:3">⬅ Back</button>
+  </div>
+  <div class="corner" aria-hidden="true">🥲</div>
+</section>
 
 <div id="cry" role="alert"><div class="big">😢</div><p style="font-size:22px">🥺 "I understand... I'm really sorry."</p></div>
 
@@ -205,7 +258,7 @@ function draw(ms) {
 }
 addEventListener('resize', () => { size(); if (calm) draw(0); });
 size(); requestAnimationFrame(draw);
-addEventListener('pointerdown', e => { for (let i=0;i<7;i++) fly(['💗','✨','🌸','💖'], e.clientX, e.clientY, rnd(-70,70), rnd(-110,30), 900, true); });
+addEventListener('pointerdown', e => { if ($('heart').classList.contains('on')) return; for (let i=0;i<7;i++) fly(['💗','✨','🌸','💖'], e.clientX, e.clientY, rnd(-70,70), rnd(-110,30), 900, true); });
 
 function burst(n, chars) {
   for (let i=0;i<n;i++) {
@@ -327,6 +380,11 @@ $('wishText').textContent = wish;
 fetch('/api/config').then(r => r.ok ? r.json() : null).then(cfg => {
   if (!cfg) return;
   live = true;
+  if (cfg.phone) {
+    $('call').href = 'tel:' + cfg.phone;
+    $('call').hidden = false;
+    $('callNote').textContent = 'or dial ' + cfg.phone;
+  }
   if (cfg.whatsapp) $('talk').href = 'https://wa.me/' + cfg.whatsapp + '?text=' + encodeURIComponent("Praveeneyyyy");
   if (cfg.wish) $('wishText').textContent = wish = cfg.wish;
 }).catch(() => {});
@@ -355,6 +413,29 @@ $('send').onclick = async () => {
   }
 };
 $('close').onclick = () => { clearInterval(party); $('thanks').classList.remove('on'); $('send').disabled = false; };
+
+// ---------- Emotional page: no music, no confetti ----------
+let songWasPlaying = false, homeTimer;
+// tapping Contact Me keeps her on this page
+$('call').addEventListener('click', () => clearTimeout(homeTimer));
+$('more').onclick = () => {
+  $('close').onclick();
+  songWasPlaying = !song.paused;
+  song.pause();
+  $('music').hidden = true;
+  document.querySelectorAll('.fx').forEach(e => e.remove());
+  if (!$('call').href) $('callNote').textContent = 'The call button appears once the site is hosted with your number.';
+  $('heart').classList.add('on');
+  $('heart').scrollTop = 0;
+  // back to the home page after 10 seconds
+  homeTimer = setTimeout(() => location.reload(), 40000);
+};
+$('heartBack').onclick = () => {
+  clearTimeout(homeTimer);
+  $('heart').classList.remove('on');
+  $('music').hidden = false;
+  if (songWasPlaying) playSong();
+};
 </script>
 </body>
 </html>
