@@ -36,6 +36,7 @@ button.b,a.b{font:600 16px Poppins,system-ui,sans-serif;border:0;border-radius:5
 button.b.no{background:#fff;color:#7a2a9c;border:2px solid #c58bff;box-shadow:none}
 /* NO button runs away: it is moved to <body> and positioned on the screen */
 button.b.no.run{position:fixed;z-index:12;margin:0;touch-action:none;transition:left .22s ease,top .22s ease,transform .25s}
+button.b.no.ready{border-color:#ff2d87;color:#c2006a;box-shadow:0 0 26px rgba(255,45,135,.8);animation:pulse 1s ease-in-out infinite}
 .yes{animation:pulse 1.6s ease-in-out infinite}
 @keyframes pulse{50%{box-shadow:0 0 40px 8px rgba(255,45,135,.65)}}
 #noMsg,#hug{min-height:26px;font-weight:600;color:#7a1fa0}
@@ -312,11 +313,17 @@ song.addEventListener('pause', musicLabel);
 
 // ---------- NO button: very hard to click ----------
 let noCount = 0, dodges = 0, moved = false;
+const TRIES_BEFORE_CATCH = 10;   // after this many escapes, NO can be clicked one time
+let catchable = false, lastDodge = 0;
 const noLines = ["Aww, I understand 🥺", "I really hope you can forgive me someday! 💗", "Take your time, bestie! 🌸"];
 const dodgeLines = ["Hehe, too slow nga! 😜", "You can't catch it nga! 🏃‍♀️💨", "Are you sure nga? 🥺", "Just press YES nga! 💖"];
 const noBtn = $('no');
 
 function dodge(px, py) {
+  if (catchable) return;                 // its one free click is waiting
+  const now = performance.now();
+  if (now - lastDodge < 60) return;      // one touch fires pointerdown + touchstart: count it once
+  lastDodge = now;
   if (!moved) {
     // move the button out of the card so it can run around the whole screen
     const r = noBtn.getBoundingClientRect();
@@ -342,21 +349,26 @@ function dodge(px, py) {
   noBtn.style.left = best.x + 'px';
   noBtn.style.top = best.y + 'px';
   dodges++;
-  if (dodges % 4 === 0) $('noMsg').textContent = pick(dodgeLines);
+  if (dodges >= TRIES_BEFORE_CATCH) {
+    catchable = true;
+    noBtn.classList.add('ready');
+    $('noMsg').textContent = 'Okay okay, you tried so hard... you can click me once 🥺';
+  } else if (dodges % 4 === 0) $('noMsg').textContent = pick(dodgeLines);
 }
 // runs away when the pointer (mouse, pen or finger) gets close
 addEventListener('pointermove', e => {
-  if (current !== 'p1' || noBtn.style.display === 'none') return;
+  if (current !== 'p1' || noBtn.style.display === 'none' || catchable) return;
   const r = noBtn.getBoundingClientRect();
   const d = Math.hypot(e.clientX - (r.left + r.width/2), e.clientY - (r.top + r.height/2));
   if (d < Math.max(r.width, r.height) + 50) dodge(e.clientX, e.clientY);
 });
 // on touch screens it jumps away the moment a finger lands on it
-noBtn.addEventListener('pointerdown', e => { e.preventDefault(); dodge(e.clientX, e.clientY); });
-noBtn.addEventListener('touchstart', e => { e.preventDefault(); const t = e.touches[0]; dodge(t.clientX, t.clientY); }, {passive:false});
+noBtn.addEventListener('pointerdown', e => { if (catchable) return; e.preventDefault(); dodge(e.clientX, e.clientY); });
+noBtn.addEventListener('touchstart', e => { if (catchable) return; e.preventDefault(); const t = e.touches[0]; dodge(t.clientX, t.clientY); }, {passive:false});
 
-// only reachable by keyboard or a very lucky click
+// reachable by keyboard, or once after 10 escapes; then it starts running again
 noBtn.onclick = () => {
+  if (catchable) { catchable = false; dodges = 0; noBtn.classList.remove('ready'); }
   $('noMsg').textContent = noLines[noCount % 3];
   noCount++;
   if (noCount % 3 === 0) {
